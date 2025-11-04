@@ -1,5 +1,6 @@
 import unittest
 from utils.Retriever import Retriever
+from utils.Generator import GenerateAnswer  # ✅ Added for LLM synthesis
 
 class TestRetriever(unittest.TestCase):
     def test_Query(self):
@@ -13,9 +14,13 @@ class TestRetriever(unittest.TestCase):
         for Result in Results:
             print(f"- {Result['Source']}: {Result['Content'][:60]}... → Score: {Result['Score']:.4f}")
 
+        Answer = GenerateAnswer(QueryText, Results)  # ✅ Generate answer
+        print(f"\n🧠 Generated Answer:\n{Answer}")
+
         self.assertEqual(len(Results), 2)
         self.assertIn("Score", Results[0])
         self.assertLessEqual(Results[0]["Score"], Results[1]["Score"])
+
     def test_VideoQuery(self):
         MyRetriever = Retriever()
         VideoUrl = "https://www.youtube.com/watch?v=YE7VzlLtp-4"
@@ -28,11 +33,12 @@ class TestRetriever(unittest.TestCase):
         for Result in Results:
             print(f"- {Result['Source']}: {Result['Content'][:60]}... → Score: {Result['Score']:.4f}")
 
+        Answer = GenerateAnswer(QueryText, Results)  # ✅ Generate answer
+        print(f"\n🧠 Generated Answer:\n{Answer}")
+
         self.assertEqual(len(Results), 2)
         self.assertIn("Score", Results[0])
         self.assertLessEqual(Results[0]["Score"], Results[1]["Score"])
-
-    
 
 if __name__ == "__main__":
     unittest.main()
