@@ -25,6 +25,7 @@ youtube-transcript-api==0.4.1
 #audio
 yt-dlp
 openai-whisper
+whisper
 torch
 
 #keras
@@ -32,6 +33,9 @@ tf-keras
 
 #request LLM studio
 requests
+
+#UI
+streamlit
 
 
 
